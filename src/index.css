@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-matte-black: #0A0A0A;
+  --color-racing-orange: #FF6A00;
+  --color-hover-orange: #FF8C32;
+  --color-titanium-silver: #BFC3C7;
+  --color-deep-graphite: #24282D;
+  --color-off-white: #F5F5F5;
+
+  --font-display: "Bebas Neue", "Oswald", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-button: "Montserrat", "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #0A0A0A;
+    color: #F5F5F5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF6A00;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-button {
+  font-family: var(--font-button);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle metallic sheen divider without heavy borders */
+.hairline-divider {
+  border-color: rgba(191, 195, 199, 0.14);
+}
+
+/* Modern 3D Car-Badge Logo Animations (compositor-only: transform & opacity) */
+@keyframes badgeSheenSweep {
+  0% {
+    transform: translateX(-20px) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  65% {
+    transform: translateX(120px) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(120px) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes badgeTiltIdle {
+  0%, 100% {
+    transform: perspective(650px) rotateY(-8deg) rotateX(4deg);
+  }
+  50% {
+    transform: perspective(650px) rotateY(8deg) rotateX(-3deg);
+  }
+}
+
+.animate-badge-sheen {
+  animation: badgeSheenSweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.brand-logo-3d {
+  perspective: 700px;
+}
+
+.brand-logo-3d-inner {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-logo-badge {
+  transform-style: preserve-3d;
+  animation: badgeTiltIdle 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 8px rgba(255, 106, 0, 0.16));
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), filter 260ms ease;
+}
+
+.brand-logo-3d:hover .brand-logo-3d-inner {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.brand-logo-3d:hover .brand-logo-badge {
+  animation-play-state: paused;
+  transform: perspective(650px) rotateY(-16deg) rotateX(9deg) translateZ(8px) scale(1.06);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 14px rgba(255, 106, 0, 0.48));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

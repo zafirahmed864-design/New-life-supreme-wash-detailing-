@@ -1,0 +1,6 @@
+{
+  "name": "New Life Supreme Wash – Auto Detailing",
+  "description": "Professional auto detailing in Houston, TX. Interior detailing, exterior detailing, complete vehicle detailing, truck detailing, engine bay cleaning, and driveway cleaning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
